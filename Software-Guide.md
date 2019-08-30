@@ -1,3 +1,5 @@
+If the below walls of text are a bit confusing, please wait for the video so that everything is clear.
+
 ### AdafruitIO
 * Create an AdaFruit IO Account [HERE](https://accounts.adafruit.com/)
 * Go to [io.adafruit.com](io.adafruit.com)
@@ -11,8 +13,6 @@
 * In the "Choose feed" screen, create a new feed and call it something you'll use in your code to indicate the status of the equipemtn. I chose AC_STATUS
 * Name your block anything you want and hit create at the bottom right. Under conditions, set the parameter to "=" and set the text to turn the toggle on to "ON".
 * Click on "AIO Key" and save the long randomly generated key in the file /raspberry pi/aiokey.txt  We will use this later on in the script to communicate with AdaFruitIO
-
-If this is a bit confusing in text, please wait for the video so that everything is clear.
 
 ### IFTTT (Optional)
 * Create an IFTTT Account [HERE](https://ifttt.com/)
