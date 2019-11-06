@@ -1,6 +1,6 @@
 If the below walls of text are a bit confusing, please wait for the video so that everything is clear.
 
-## AdafruitIO
+# AdafruitIO
 * Create an AdaFruit IO Account [HERE](https://accounts.adafruit.com/)
 * Go to [io.adafruit.com](io.adafruit.com)
 * Create a new Dashboard. I chose to call it "Home Automation", you can call it whatever you want because this won't be related to any code.
@@ -22,7 +22,7 @@ If the below walls of text are a bit confusing, please wait for the video so tha
 * Name your block anything you want and hit create at the bottom right. Under conditions, set the parameter to `=` and set the text to turn the toggle on to `ON`.
 * Click on `AIO Key` and save the long randomly generated key in the file `/raspberry pi/aiokey.txt`  We will use this later on in the script to communicate with AdaFruitIO
 
-## IFTTT (Optional)
+# IFTTT (Optional)
 * Create an IFTTT Account [HERE](https://ifttt.com/)
 * Click on your profile, then click Create
 * Click on the word `This`
@@ -47,7 +47,24 @@ Now you can turn your device On via the Google Assistant
 * Input the data you want to send to AdaFruit's feed. I chose `OFF` as data
 
 Now IFTTT communicates with AdaFruitIO via your commands sent to Google Assistant :)
-## Raspberry Pi
+# Raspberry Pi
+## Using installer.sh
+I created an installer.sh script that will put all the files where they belong and convert `driver.py` to a service that automatically runs at boot. To configure everything:
+* Make sure you put all the files in
+```
+/home/pi/autohome/
+```
+* So the `driver.py`, `aiokey.txt`, `autohome.service`, and `installer.sh` are all under `/home/pi/autohome/`
+* Now open up `aiokey.txt` and put your AdaFuitIO key there, make sure there are no leading or trailing spaces. Save that file and exit it
+* Open up `driver.py`, edit `ADAFRUIT_IO_USERNAME` to match your username. Save and close the file.
+* Now run the installer.sh script as root:
+```
+sudo ./installer.sh
+```
+Now you should be able to control the autohome service using `sudo service autohome start|stop|status`.
+
+If you want to edit autohome to suit your needs, you can simply edit the `driver.py` file in `/home/pi/autohome`
+## Manually configuring everything (Better to learn! :D)
 This section contains the full guide to run this project, assuming you've already installed RaspbianOS on the Raspberry Pi and you have it online and updated to its latest version.
 
 * First we need to install the required python package for us to run AdaFruitIO on python:
@@ -62,9 +79,9 @@ sudo pip3 install adafruit-io
 ```
 /home/pi/autohome/
 ```
-* So the `driver.py`, `aiokey.txt`, `autohome.service`, and `startup.sh` are all under `/home/pi/autohome/`
+* So the `driver.py`, `aiokey.txt`, `autohome.service`, and `installer.sh` are all under `/home/pi/autohome/`
 * Now open up `aiokey.txt` and put your AdaFuitIO key there, make sure there are no leading or trailing spaces. Save that file and exit it
-* Open up `driver.py`, edit ADAFRUIT_IO_USERNAME to match your username. Save and close the file
+* Open up `driver.py`, edit `ADAFRUIT_IO_USERNAME` to match your username. Save and close the file
 * Now you should be good if you run the `driver.py` file
 ```
 python3 /home/pi/autohome/driver.py
