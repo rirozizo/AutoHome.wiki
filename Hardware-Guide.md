@@ -12,3 +12,4 @@ In my case, I bought [this specific relay](https://www.narincomicro.com/en/store
 The relay that I've bought is an "Active LOW" relay. This means that whenever you give it a LOW signal, the relay switches on. And whenever you give it a HIGH signal, it switches back off. The only problem with that is that while the Pi is booting up, before it gets to run the script itself, the relay switches on. The workaround for this is to find the right IC to put before the GPIO pin reaches the Relay pin so that this doesn't happen. The solution, on the other hand, is to find an "Active HIGH" relay instead. But oh well.
 
 ## How to wire everything up
+This section is a WIP
